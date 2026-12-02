@@ -12,16 +12,53 @@ In the slash menu you can type `/add-gh-task` and pick it; the full name has the
 
 ## Install
 
-Needs: Claude Code, Python 3, and the GitHub CLI.
+### 1. What you need
+
+- **Claude Code** (desktop app or CLI)
+- **Python 3**: check with `python3 --version`
+- **GitHub CLI (`gh`)**: install from https://cli.github.com (macOS: `brew install gh`; Arch/Omarchy: `sudo pacman -S github-cli`; Ubuntu/Debian: see the site)
+- **Access to the tracker project.** Ask the project owner to add your GitHub account to the project (and to the organization if it's an org project).
+
+### 2. Sign in to GitHub with project access
+
+The skills read and write the project through `gh`, so `gh` must be signed in as you **and** have the `project` permission. Run:
 
 ```bash
-gh auth login            # if you haven't
+gh auth login
+```
+
+Choose **GitHub.com → HTTPS → Login with a web browser**. `gh` shows a one-time code; open https://github.com/login/device, enter it and approve. On a machine without a browser, open that page on your phone or another computer.
+
+Then add the `project` permission (GitHub's default login doesn't include it):
+
+```bash
 gh auth refresh -s project
+```
+
+Check it worked: the scopes line must include `project`:
+
+```bash
+gh auth status
+```
+
+### 3. Install the plugin
+
+```bash
 claude plugin marketplace add Kenthjosh/gh-project-tracker-skill
 claude plugin install gh-project-tracker@gh-project-tracker-skill
 ```
 
-(Inside Claude Code: `/plugin marketplace add Kenthjosh/gh-project-tracker-skill`, then `/plugin install gh-project-tracker@gh-project-tracker-skill`.)
+(Inside Claude Code: `/plugin marketplace add Kenthjosh/gh-project-tracker-skill`, then `/plugin install gh-project-tracker@gh-project-tracker-skill`.) Start a new Claude session afterwards so the skills load.
+
+### 4. Check it can see your tracker
+
+From inside your project's repo folder:
+
+```bash
+python3 ~/.claude/plugins/marketplaces/gh-project-tracker-skill/plugins/gh-project-tracker/scripts/ghpt.py find
+```
+
+It should print your tracker's name and views. If it says no tracker is found, the project isn't linked to this repo yet: run `/gh-project-tracker:create-project`, or ask the owner.
 
 ## How to use
 
