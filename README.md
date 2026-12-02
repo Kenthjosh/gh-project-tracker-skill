@@ -58,7 +58,16 @@ From inside your project's repo folder:
 python3 ~/.claude/plugins/marketplaces/gh-project-tracker-skill/plugins/gh-project-tracker/scripts/ghpt.py find
 ```
 
-It should print your tracker's name and views. If it says no tracker is found, the project isn't linked to this repo yet: run `/gh-project-tracker:create-project`, or ask the owner.
+It should print your tracker's name and views. If it says no tracker is found:
+
+- **The project isn't linked to this repo yet:** run `/gh-project-tracker:create-project`, or ask the owner.
+- **Your copy of the code isn't a GitHub clone** (its `origin` points somewhere else, e.g. a local mirror or a copied folder): tell the helper which project this folder uses. Create `~/.claude/gh-project-tracker.json`:
+
+  ```json
+  { "links": [ { "match": "/path/to/your/folder*", "owner": "<org or user>", "number": <project number> } ] }
+  ```
+
+  The project number is in the project's URL (`github.com/orgs/<org>/projects/<number>`).
 
 ## How to use
 

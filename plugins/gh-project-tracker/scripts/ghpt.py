@@ -103,7 +103,7 @@ def resolve_tracker(args):
                     owner, number, how = link["owner"], link["number"], f"{USER_MAP} match {pat}"
                     break
         if not owner:
-            die("No tracker found for this folder. Run the create-project skill, or pass --owner/--number.", cwd=cwd, repo=repo)
+            die("No tracker found for this folder. Link the project to this repo (create-project skill), pass --owner/--number, or map this folder in ~/.claude/gh-project-tracker.json (see README, Install step 4).", cwd=cwd, repo=repo)
     return load_project(owner, int(number), how)
 
 
