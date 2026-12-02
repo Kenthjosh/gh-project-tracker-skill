@@ -23,6 +23,72 @@ claude plugin install gh-project-tracker@gh-project-tracker-skill
 
 (Inside Claude Code: `/plugin marketplace add Kenthjosh/gh-project-tracker-skill`, then `/plugin install gh-project-tracker@gh-project-tracker-skill`.)
 
+## How to use
+
+### 1. Set up the tracker (once per team)
+
+Open Claude Code in your code repo and run:
+
+```
+/gh-project-tracker:create-project
+```
+
+Claude asks a few questions (GitHub org or account, project name, workstreams, teammates, house rules), then builds the project and links it to the repo. Teammates who open the same repo get the same tracker automatically, with nothing to configure.
+
+Already have a project? Run the same command and give it the project number. It only adds what's missing. To move from Notion, say so and it copies your open Notion rows over.
+
+When it finishes it lists a few clicks GitHub doesn't allow through its API (grouping and sorting some views, the Timeline dates). Do those once in the project.
+
+### 2. Hand Claude a task
+
+Just describe the work, for example *"fix the broken checkout button"*, or paste a screenshot or error. Claude picks up `add-gh-task` by itself; you can also call it directly:
+
+```
+/gh-project-tracker:add-gh-task fix the broken checkout button
+```
+
+Claude then:
+
+1. checks the tracker for a related task, and reuses it (and its session) if there is one;
+2. otherwise adds a new item **before doing anything**: assigned to you, Status In Progress, with a summary and a checklist;
+3. starts a sub-session to do the work, which keeps the item current and sets it to Done, Blocked or Open when it stops.
+
+To make every teammate's Claude follow this rule, add the short "Work tracker" section that `create-project` offers to your repo's `CLAUDE.md`.
+
+### 3. Keep statuses honest
+
+```
+/gh-project-tracker:project-update
+```
+
+It checks your Claude sessions on this machine and updates **your** items: a task whose session went idle becomes Blocked, a task whose session is running becomes In Progress, and cards someone moved by hand get logged. It ends with a summary and posts it to the project's Status updates when anything changed.
+
+Run it on a schedule so the board stays current without you thinking about it, every 10–30 minutes on each machine that runs Claude sessions:
+
+- **Claude desktop app:** create a scheduled task whose prompt is `/gh-project-tracker:project-update`.
+- **Inside a session:** `/loop 15m /gh-project-tracker:project-update`.
+
+### 4. Read the board
+
+| View | Use it for |
+|---|---|
+| Status board | Cards by Status, at a glance |
+| Still open | Everything not Done, grouped by Status |
+| My tasks | Your open items |
+| By workstream | Open work per area |
+| Finished | What got done, latest first |
+| Timeline | Started → last activity per task |
+| All tasks | Every column |
+
+Each item's body ends with its **Status log**: every change, who made it, when, and why.
+
+### Everyday tips
+
+- Ask Claude *"what's on the tracker?"* or *"what's blocked?"*: it reads the project for you.
+- If you move a card yourself, that's fine: the next `project-update` logs it.
+- A task assigned to a teammate is theirs; Claude won't change it, and offers to create a linked task for you instead.
+- The tracker's **House rules** (in the project README) go into every brief Claude writes, so keep them current: how to run tests, where code deploys, what must never be touched.
+
 ## Update after a push
 
 ```bash
