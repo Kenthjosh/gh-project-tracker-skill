@@ -17,12 +17,11 @@ Needs: Claude Code, Python 3, and the GitHub CLI.
 ```bash
 gh auth login            # if you haven't
 gh auth refresh -s project
-gh auth setup-git        # lets Claude Code clone this private repo over HTTPS
 claude plugin marketplace add Kenthjosh/gh-project-tracker-skill
 claude plugin install gh-project-tracker@gh-project-tracker-skill
 ```
 
-(Inside Claude Code: `/plugin marketplace add Kenthjosh/gh-project-tracker-skill`, then `/plugin install gh-project-tracker@gh-project-tracker-skill`.) If cloning fails with an SSH error, set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1`.
+(Inside Claude Code: `/plugin marketplace add Kenthjosh/gh-project-tracker-skill`, then `/plugin install gh-project-tracker@gh-project-tracker-skill`.)
 
 ## Update after a push
 
