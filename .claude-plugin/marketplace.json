@@ -1,0 +1,11 @@
+{
+  "name": "gh-project-tracker-skill",
+  "owner": { "name": "Kenthjosh" },
+  "plugins": [
+    {
+      "name": "gh-project-tracker",
+      "source": "./plugins/gh-project-tracker",
+      "description": "Track every Claude task in a GitHub Project: create the tracker, add tasks before work starts, keep statuses in sync with live sessions, and log every status change."
+    }
+  ]
+}

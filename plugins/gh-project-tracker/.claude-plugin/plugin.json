@@ -1,0 +1,6 @@
+{
+  "name": "gh-project-tracker",
+  "version": "2.0.1",
+  "description": "GitHub Projects work tracker for Claude sessions: /create-project, /add-gh-task, /project-update. Every task is recorded before work starts; every status change is logged.",
+  "author": { "name": "Kenthjosh" }
+}
